@@ -1,0 +1,115 @@
+
+
+<!-- <div class="row">
+<div class="col-md-12 grid-margin ">
+  <div class="card">
+    <div class="card-body">
+
+      <p class="card-title">Blogs</p>
+      <div class="row">
+        <div class="col-12">
+          <div class="table-responsive">
+            <table id="example" class="display " style="width:100%">
+              <thead>
+                <tr>
+                  <th>ID</th>
+                  <th>Title</th>
+                  <th>Description</th>
+                  <th>Image</th>
+
+                  <th>Meta Title</th>
+
+                  <th>Meta Description</th>
+                  <th>Keywords</th>
+
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr class="tr-shadow" *ngFor="let dataItem of BlogsList  ">
+                  <td>{{dataItem.blogid}}</td>
+
+                  <td>{{dataItem.title}}</td>
+                  <td>{{dataItem.desc}}</td>
+                  <td><img src="{{imagelinkurl}}{{dataItem.image}}" style="width:50px ;height:50px"></td>
+                  <td>{{dataItem.metatitle}}</td>
+
+                  <td>{{dataItem.metdesc}}</td>
+                  <td>{{dataItem.keywords}}</td>
+
+
+
+                  <td>
+                    <div class="template-demo">
+
+                      <button  class="btn btn-primary " type="button"  (click)="Edit(dataItem.blogid)"  >Edit</button>
+                      <button type="button" (click)="DeleteBlogs(dataItem.blogid)" class="btn btn-danger">Delete</button>
+                    </div>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+
+</div>
+</div> -->
+<div class="row">
+  <div class="col-md-12 grid-margin stretch-card">
+    <div class="card">
+      <div class="card-body">
+
+        <p class="card-title">Brands</p>
+        <div class="row">
+          <div class="col-12">
+            <div class="table-responsive">
+              <table id="example1" class="display expandable-table" style="width:100%">
+                <thead>
+                  <tr>
+                    <th>ID</th>
+                    <th>Title</th>
+                    <!-- <th>Description</th> -->
+                    <th>Image</th>
+
+                    <th>Meta Title</th>
+
+                    <th>Meta Description</th>
+                    <th>Keywords</th>
+
+                    <th>Actions</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  @for (dataItem of BlogsList  ; track dataItem) {
+                    <tr class="tr-shadow">
+                      <td>{{dataItem.blogid}}</td>
+                      <td>{{dataItem.title}}</td>
+                      <!-- <td>{{dataItem.desc}}</td> -->
+                      <td><img src="{{imagelinkurl}}{{dataItem.image}}" style="width:50px ;height:50px"></td>
+                      <td>{{dataItem.metatitle}}</td>
+                      <td>{{dataItem.metdesc}}</td>
+                      <td>{{dataItem.keywords}}</td>
+                      <td>
+                        <div class="template-demo">
+                          <a  type="button" class="btn btn-primary  "  [routerLink]="['/editblogs', dataItem.blogid]"   >Edit</a>
+                          <button type="button" (click)="DeleteBlogs(dataItem.blogid)" class="btn btn-danger">Delete</button>
+                        </div>
+                      </td>
+                    </tr>
+                  }
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+
+  </div>
+</div>
+<input type="hidden" value="" name="id" [(ngModel)]="id" >

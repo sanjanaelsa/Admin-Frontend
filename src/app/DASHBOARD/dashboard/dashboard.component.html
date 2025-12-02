@@ -1,0 +1,169 @@
+<!-- <div class="row">
+  <div class="col-md-12 grid-margin">
+    <div class="row">
+      <div class="col-12 col-xl-8 mb-4 mb-xl-0">
+        <h3 class="font-bold text-red-600">Welcome </h3>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="row">
+  <div class="col-md-12 grid-margin transparent">
+    <div class="row">
+      <div class="col-md-6 mb-4 stretch-card transparent">
+        <div class="card card-tale">
+          <div class="card-body">
+            <p class="mb-4">Today’s Orders</p>
+            <p class="fs-30 mb-2">{{0}}</p>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-6 mb-4 stretch-card transparent">
+        <div class="card card-dark-blue">
+          <div class="card-body">
+            <p class="mb-4">Total Queries</p>
+            <p class="fs-30 mb-2">{{0}}</p>
+
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="row">
+      <div class="col-md-6 mb-4 mb-lg-0 stretch-card transparent">
+        <div class="card card-light-blue">
+          <div class="card-body">
+            <p class="mb-4">Total Products</p>
+            <p class="fs-30 mb-2">{{0}}</p>
+
+          </div>
+        </div>
+      </div>
+      <div class="col-md-6 stretch-card transparent">
+        <div class="card card-light-danger">
+          <div class="card-body">
+            <p class="mb-4">Total Contacts</p>
+            <p class="fs-30 mb-2">{{this.contactList.length}}</p>
+
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div> -->
+
+<div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+  <div class="px-3 py-4 rounded-md bg-primary/10 font-semibold text-primary flex flex-col gap-3">
+    <h1 class="text-xl">Today’s Orders</h1>
+    <span class="text-2xl">{{OrdersList.length}}</span>
+  </div>
+  <div class="px-3 py-4 rounded-md bg-slate-600/10 font-semibold text-slate-600 flex flex-col gap-3">
+    <h1 class="text-xl">Total Orders</h1>
+    <span class="text-2xl">{{totalOrderList.length}}</span>
+  </div>
+  <div class="px-3 py-4 rounded-md bg-secondary/10 font-semibold text-secondary flex flex-col gap-3">
+    <h1 class="text-xl">My Contacts</h1>
+    <span class="text-2xl">{{personcontactList.length}}</span>
+  </div>
+  <div class="px-3 py-4 rounded-md bg-emerald-600/10 font-semibold text-emerald-600 flex flex-col gap-3">
+    <h1 class="text-xl">Total Contacts</h1>
+    <span class="text-2xl">{{contactList.length}}</span>
+  </div>
+</div>
+
+<!-- <div class="row">
+  <div class="col-md-12 grid-margin stretch-card">
+    <div class="card">
+      <div class="card-body">
+        <p class="card-title">New Companies / Contacts ({{recentCompaniesList.length}})</p>
+        <div class="row">
+          <div class="col-12">
+            <div class="table-responsive">
+
+              <table id="example1" class="display expandable-table" style="width:100%">
+                <thead>
+                  <tr>
+                    <th>Company Name</th>
+                    <th>Full Name</th>
+                    <th>Email</th>
+                    <th>Phone</th>
+                    <th>Created At</th>
+                    <th>Action</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  @for (dataItem of recentCompaniesList ; track dataItem) {
+                  <tr class="tr-shadow">
+                    <td>{{dataItem.companyname}}</td>
+                    <td>{{dataItem.firstname}} {{dataItem.lastname}}</td>
+                    <td> {{dataItem.email}}</td>
+                    <td> {{dataItem.contact}}</td>
+                    <td> {{dataItem.createdOn | date:'short'}}</td>
+                    <td>
+                      @if ((dataItem.usertype === 'Company User')) {
+                      <a [routerLink]="['/viewproduct']" [queryParams]="{id: dataItem.id}">
+                        
+                      </a>
+                      }
+                      @if ((dataItem.usertype === 'Individual User')) {
+                      <a [routerLink]="['/users']" [queryParams]="{id: dataItem.id}">
+                        
+                      </a>
+                      }
+                    </td>
+                  </tr>
+                  }
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div> -->
+
+<div class="flex flex-col gap-4 mt-10">
+  <div class="flex gap-2 justify-between">
+    <h1 class="text-2xl text-primary font-semibold">New Registerations ({{recentCompaniesList.length}})</h1>
+    <div class="ml-auto flex items-center gap-2">
+      <i class="pi pi-search"></i>
+      <input pInputText pSize="small" type="text" (input)="dashboardTable.filterGlobal($event.target.value, 'contains')" placeholder="Search companies" />
+    </div>
+
+  </div>
+  <p-table #dashboardTable [value]="recentCompaniesList" stripedRows [tableStyle]="{'min-width': '50rem'}" [paginator]="true"
+    [rows]="10" [rowsPerPageOptions]="[10, 20, 50, 10]"
+    [globalFilterFields]="['companyname', 'firstname', 'email', 'contact', 'createdOn']">
+    <ng-template #header>
+      <tr>
+        <th pSortableColumn="companyname" class="!bg-transparent">Company&nbsp;<p-sortIcon field="companyname" /></th>
+        <th pSortableColumn="firstname" class="!bg-transparent">Name&nbsp;<p-sortIcon field="firstname" /></th>
+        <th pSortableColumn="email" class="!bg-transparent">Email&nbsp;<p-sortIcon field="email" /></th>
+        <th pSortableColumn="contact" class="!bg-transparent">Phone&nbsp;<p-sortIcon field="contact" /></th>
+        <th pSortableColumn="createdOn" class="!bg-transparent">Created At&nbsp;<p-sortIcon field="createdOn" /></th>
+        <th class="!bg-transparent">Action</th>
+      </tr>
+    </ng-template>
+    <ng-template #body let-dataItem>
+      <tr>
+        <td>{{dataItem.companyname}}</td>
+        <td>{{dataItem.firstname}} {{dataItem.lastname}}</td>
+        <td> {{dataItem.email}}</td>
+        <td> {{dataItem.contact}}</td>
+        <td> {{dataItem.createdOn | date:'short'}}</td>
+        <td>
+          @if ((dataItem.usertype === 'Company User')) {
+          <a [routerLink]="['/viewproduct']" [queryParams]="{id: dataItem.id}">
+            <i class="pi pi-pen-to-square"></i>
+          </a>
+          }
+          @if ((dataItem.usertype === 'Individual User')) {
+          <a [routerLink]="['/users']" [queryParams]="{id: dataItem.id}">
+            <i class="pi pi-pen-to-square"></i>
+          </a>
+          }
+        </td>
+      </tr>
+    </ng-template>
+  </p-table>
+</div>

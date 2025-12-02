@@ -1,0 +1,245 @@
+
+
+.card {
+  z-index: 0;
+  border: none;
+  position: relative
+}
+
+.fs-title {
+  font-size: 25px;
+  color: #006fb7;
+  margin-bottom: 15px;
+  font-weight: normal;
+  text-align: left
+}
+
+.purple-text {
+  color: #006fb7;
+  font-weight: normal
+}
+
+.steps {
+  font-size: 25px;
+  /*            color: gray;*/
+  margin-bottom: 10px;
+  font-weight: normal;
+  text-align: right
+}
+
+.fieldlabels {
+  color: #006fb7;
+  text-align: left
+}
+
+#progressbar {
+  margin-bottom: 30px;
+  overflow: hidden;
+  color: lightgrey
+}
+
+  #progressbar .active {
+      color: #006fb7
+  }
+
+  #progressbar li {
+      list-style-type: none;
+      font-size: 15px;
+      width: 33%;
+      float: left;
+      position: relative;
+      font-weight: 400
+  }
+
+  #progressbar #account:before {
+      font-family: FontAwesome;
+      content: "\f13e"
+  }
+
+  #progressbar #personal:before {
+      font-family: FontAwesome;
+      content: "\f007"
+  }
+
+  #progressbar #payment:before {
+      font-family: FontAwesome;
+      content: "\f030"
+  }
+
+  #progressbar #confirm:before {
+      font-family: FontAwesome;
+      content: "\f00c"
+  }
+
+  #progressbar li:before {
+      width: 50px;
+      height: 50px;
+      line-height: 45px;
+      display: block;
+      font-size: 20px;
+      color: #ffffff;
+      background: lightgray;
+      border-radius: 50%;
+      margin: 0 auto 10px auto;
+      padding: 2px
+  }
+
+  #progressbar li:after {
+      content: '';
+      width: 100%;
+      height: 2px;
+      background: lightgray;
+      position: absolute;
+      left: 0;
+      top: 25px;
+      z-index: -1
+  }
+
+  #progressbar li.active:before,
+  #progressbar li.active:after {
+      background: #006fb7
+  }
+
+.progress {
+  height: 20px
+}
+
+.progress-bar {
+  background-color: #006fb7
+}
+
+.fit-image {
+  width: 100%;
+  object-fit: cover
+}
+
+.justify-content-center {
+  -ms-flex-pack: center !important;
+  justify-content: center !important;
+}
+
+.row {
+  display: -ms-flexbox;
+  display: flex;
+  -ms-flex-wrap: wrap;
+  flex-wrap: wrap;
+  margin-right: -15px;
+  margin-left: -15px;
+}
+
+.list-group-item {
+  position: relative;
+  display: flex;
+  padding: 0px 0px;
+  margin-bottom: -1px;
+  background-color: #fff;
+  border: none;
+  margin-left: 39px!important;
+}
+
+input.form-check-input.me-1 {
+  width: 3% !important;
+}
+
+.form-control {
+  margin-bottom: 20px
+}
+
+.list-group {
+  padding-left: 0;
+  margin-bottom: 20px;
+  /* display: grid
+; */
+  display: grid;
+  grid-gap: 0px;
+  grid-template-columns: 1fr 1fr 1fr;
+  /*            grid-template-rows: 1fr 1fr 1fr;*/
+}
+
+input[type="checkbox"] {
+  width: 30px;
+  height: 41px;
+  cursor: pointer;
+  /*            -webkit-appearance: none;*/
+  /*            appearance: none;*/
+}
+
+span.cktext {
+  margin: 15px;
+}
+
+.cls-1 {
+  fill: none;
+  stroke: #231f20;
+  stroke-miterlimit: 10;
+  stroke-width: 5px;
+}
+
+svg {
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  margin: auto;
+  width: 150px;
+  height: 150px;
+  display: block;
+  .cls-1
+
+{
+  stroke: green;
+}
+
+}
+
+.circle {
+  stroke-dasharray: 700;
+  stroke-dashoffset: 700;
+}
+
+.checkmark {
+  stroke-dasharray: 150;
+  stroke-dashoffset: 150;
+}
+
+.run-animation {
+  .circle
+
+{
+  animation: 2.5s circleDraw forwards infinite;
+}
+
+.checkmark {
+  animation: 0.75s checkmarkDraw forwards infinite;
+  animation-delay: 1s;
+}
+
+}
+
+
+
+
+
+@keyframes circleDraw {
+  from
+
+{
+  stroke-dashoffset: 700;
+}
+
+to {
+  stroke-dashoffset: 0;
+}
+
+}
+
+@keyframes checkmarkDraw {
+  from {
+      stroke-dashoffset: 150;
+  }
+
+  to {
+      stroke-dashoffset: 0;
+  }
+}

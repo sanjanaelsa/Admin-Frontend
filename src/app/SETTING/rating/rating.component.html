@@ -1,0 +1,38 @@
+<div class="flex flex-col gap-4 mt-10 text-sm">
+  <div class="flex gap-2 justify-between">
+    <h1 class="text-2xl text-primary font-semibold">Reviews ({{ratingList.length}})</h1>
+    <div class="ml-auto flex items-center gap-2">
+      <i class="pi pi-search"></i>
+      <input pInputText pSize="small" type="text" (input)="ratingTable.filterGlobal($event.target.value, 'contains')" placeholder="Search reviews" />
+    </div>
+  </div>
+  <p-table #ratingTable [value]="ratingList" stripedRows [tableStyle]="{'min-width': '50rem'}" [paginator]="true"
+    [rows]="10" [rowsPerPageOptions]="[10, 20, 50, 100]"
+    [globalFilterFields]="['id', 'producttitle', 'email', 'comment']">
+    <ng-template #header>
+      <tr>
+        <th pSortableColumn="id" class="!bg-transparent">ID&nbsp;<p-sortIcon field="id" /></th>
+        <th pSortableColumn="producttitle" class="!bg-transparent">Product Name&nbsp;<p-sortIcon field="producttitle" /></th>
+        <th pSortableColumn="email" class="!bg-transparent">Email&nbsp;<p-sortIcon field="email" /></th>
+        <th pSortableColumn="comment" class="!bg-transparent">Rating&nbsp;<p-sortIcon field="comment" /></th>
+      </tr>
+    </ng-template>
+    <ng-template #body let-dataItem>
+      <tr>
+        <td>{{dataItem.id}}</td>
+        <td>{{dataItem.producttitle}}</td>
+        <td>{{dataItem.email}}</td>
+        <td>
+          <div class="flex items-center gap-2">
+            <div class="flex text-yellow-400">
+              @for (star of [1,2,3,4,5]; track star) {
+                <i class="pi" [class.pi-star-fill]="star <= dataItem.comment" [class.pi-star]="star > dataItem.comment"></i>
+              }
+            </div>
+            <span class="text-sm text-gray-600">{{dataItem.comment}}/5</span>
+          </div>
+        </td>
+      </tr>
+    </ng-template>
+  </p-table>
+</div>

@@ -1,0 +1,223 @@
+/* Modal Backdrop */
+.custom-modal-backdrop {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.4);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+}
+
+/* Modal Box */
+.custom-modal {
+  background: #fff;
+  border-radius: 8px;
+  width: 90%;
+  max-width: 80%;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+  animation: fadeIn 0.3s ease-in-out;
+  overflow: hidden;
+  margin-top: 100px;
+  height: 80%;
+  transition: all 0.3s ease;
+}
+
+/* Maximized Modal */
+.custom-modal.maximized {
+  width: 100%;
+  max-width: 100%;
+  height: 100%;
+  margin-top: 0;
+  border-radius: 0;
+}
+
+/* Modal Header */
+.custom-modal-header {
+  background-color: #f0f0f0;
+  padding: 16px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-weight: bold;
+}
+
+/* Header Actions */
+.modal-header-actions {
+  display: flex;
+  gap: 16px;
+  align-items: center;
+}
+
+/* Maximize Button */
+.modal-maximize {
+  cursor: pointer;
+  font-size: 20px;
+  color: #666;
+  transition: color 0.2s ease;
+}
+
+.modal-maximize:hover {
+  color: #0078d4;
+}
+
+/* Close Button */
+.modal-close {
+  cursor: pointer;
+  font-size: 24px;
+  color: #666;
+}
+
+/* Modal Body */
+.custom-modal-body {
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+/* Modal Body - adjust for maximized state */
+.custom-modal.maximized .custom-modal-body {
+  height: calc(100% - 60px);
+  overflow-y: auto;
+}
+
+.custom-modal.maximized .cke_contents {
+  height: calc(100vh - 200px) !important;
+}
+
+/* Button Style */
+.modal-btn {
+  padding: 10px 16px;
+  border: none;
+  border-radius: 4px;
+  background-color: #0078d4;
+  color: white;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.modal-btn:hover {
+  background-color: #005a9e;
+}
+
+.btn-email:hover {
+  background-color: #005a9e;
+}
+
+@keyframes fadeIn {
+  from {
+    transform: translateY(-20px);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+.template-demo {
+  display: flex;
+  gap: 10px;
+}
+
+/* General table styling */
+table.dataTable {
+  border-collapse: separate;
+  border-spacing: 0;
+  width: 100%;
+  font-family: 'Segoe UI', sans-serif;
+  font-size: 14px;
+}
+
+/* Header styling */
+table.dataTable thead th {
+  background-color: #4b3fa1;
+  color: white;
+  border: none;
+  text-align: center;
+  vertical-align: middle;
+}
+
+/* Row styling */
+table.dataTable tbody td {
+  padding: 10px;
+  vertical-align: middle;
+  text-align: center;
+}
+
+/* Buttons inside table */
+table.dataTable .btn {
+  border-radius: 20px;
+  font-weight: 500;
+  padding: 4px 12px;
+}
+
+/* Pagination styling */
+.dataTables_wrapper .dataTables_paginate {
+  margin-top: 1rem;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.dataTables_wrapper .dataTables_paginate .paginate_button {
+  border: 1px solid #d3d3d3;
+  background-color: #fff;
+  color: #333 !important;
+  border-radius: 4px;
+  padding: 4px 10px;
+  margin: 0 2px;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.dataTables_wrapper .dataTables_paginate .paginate_button.current {
+  background-color: #4b3fa1;
+  color: white !important;
+  border: none;
+}
+
+/* Search bar styling */
+.dataTables_wrapper .dataTables_filter {
+  text-align: right;
+  margin-bottom: 1rem;
+}
+
+.dataTables_wrapper .dataTables_filter label {
+  font-weight: 500;
+  font-size: 14px;
+}
+
+.dataTables_wrapper .dataTables_filter input {
+  border: 1px solid #ccc;
+  border-radius: 20px;
+  padding: 5px 12px;
+  margin-left: 0.5rem;
+  outline: none;
+  width: 200px;
+}
+
+/* Dropdown (length) styling */
+.dataTables_wrapper .dataTables_length {
+  margin-bottom: 1rem;
+  font-weight: 500;
+}
+
+.dataTables_wrapper .dataTables_length select {
+  border-radius: 10px;
+  padding: 4px 10px;
+  margin: 0 5px;
+}
+
+/* Info text below the table */
+.dataTables_wrapper .dataTables_info {
+  font-size: 13px;
+  margin-top: 10px;
+}
+
+.cke_contents {height: 420px;}

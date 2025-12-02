@@ -1,0 +1,82 @@
+<div class="row">
+  <div class="col-12 grid-margin">
+    <div class="card">
+      <div class="card-body">
+        <h4 class="card-title">Add Blogs</h4>
+        <form class="form-sample"  >
+
+
+          <div class="row">
+            <div class="col-md-12">
+              <div class="form-group row">
+                <label class="col-sm-3 col-form-label">Blog Title</label>
+                <div class="col-sm-9">
+                  <input type="text" [(ngModel)]="title"   name="title" class="form-control" >
+
+                </div>
+              </div>
+            </div>
+            <div class="col-md-12">
+              <div class="form-group row">
+                <label class="col-sm-3 col-form-label">Blog Description</label>
+                <div class="col-sm-9">
+                  <ckeditor   [config]="ckeConfig" name="desc" [(ngModel)]="desc"  data="<p>Hello, world!</p>"  ></ckeditor>
+
+                </div>
+              </div>
+            </div>
+            <div class="col-md-12">
+              <div class="form-group row">
+                <label class="col-sm-3 col-form-label">Image</label>
+                <div class="col-sm-9">
+                  @if (imageUrl) {
+                    <div >
+                      <img [src]="imageUrl" style="width:100px ;height:50px">
+                    </div>
+                  }
+                  <input type="file" class="form-control" #Image accept="image/*" name="image" [(ngModel)]="image" (change)="handleFileInput($any($event.target).files)">
+
+                </div>
+              </div>
+            </div>
+            <div class="col-md-12">
+              <div class="form-group row">
+                <label class="col-sm-3 col-form-label">Meta Title</label>
+                <div class="col-sm-9">
+                  <input type="text" [(ngModel)]="metatitle"   name="metatitle" class="form-control" >
+
+                </div>
+              </div>
+            </div>
+            <div class="col-md-12">
+              <div class="form-group row">
+                <label class="col-sm-3 col-form-label">Meta Description</label>
+                <div class="col-sm-9">
+
+                  <input type="text" [(ngModel)]="metadesc"   name="metadesc" class="form-control" >
+
+                </div>
+              </div>
+            </div>
+            <div class="col-md-12">
+              <div class="form-group row">
+                <label class="col-sm-3 col-form-label">Keywords</label>
+                <div class="col-sm-9">
+                  <input type="text" [(ngModel)]="keywords"   name="keywords" class="form-control" >
+
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <button   type="submit" class="btn btn-primary mr-2" (click)="saveBlogs()">Submit</button>
+
+        </form>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+
+<input type="hidden" value="" name="id" [(ngModel)]="id" >

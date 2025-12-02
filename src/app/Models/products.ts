@@ -1,0 +1,93 @@
+import { VirtualTimeScheduler } from "rxjs";
+import { Brands } from "./brands";
+import { Categories } from "./categories";
+import { Subcategories } from "./subcategories";
+
+export class Products {
+     name: string;
+     Product_ID:number;
+     Subid:number;
+     category_id:number;
+     price:string;
+     brand_id:number;
+     specification:string;
+     specificationright:string;
+     singleimage:string;
+     images:string;
+     shortdesc:string;
+     longdesc:string;
+     Attributevalue:string;
+     variations:string;
+     categories=new Categories("",0,"","");
+     subcategories=new Subcategories("",0,0,"");
+     brands=new Brands("",0,"","");
+
+     brandname:string;
+     categoryname:string;
+     subcategoryname:string;
+     dod:string;
+     bs:string;
+     na:string;
+     fa:string;
+     modelno:string;
+     height:string;
+     width:string;
+     depth:string;
+     cbmcalculation:string;
+     cbm:string;
+     cl20gp:string;
+     cl40gp:string;
+     cl40hq:string;
+     minqty:string;
+     keywords:string;
+     metadesc:string;
+     metatitle:string;
+     alttag:string;
+     draft:string;
+     compare:string;
+     three_d:string;
+    constructor(name: string,Product_ID:number,productcategory:number,subcategoryid:number,subcategoryname:string,price:string,brand:number,specification:string,images:string,singleimage:string,shortdesc:string,longdesc:string,Attributevalue:string,brandname:string,categoryname:string,variations:string,dod:string,bs:string,na:string,fa:string,modelno:string,specright:string,height:string,width:string,depth:string,cbmcalculation:string,cbm:string,cl20gp:string,cl40gp:string,cl40hq:string,minqty:string,keyword:string,metadesc:string,metatitle:string,alttag:string,draft:string,compare:string,three_d:string) {
+        this.name = name;
+        this.category_id=productcategory;
+        this.Subid=subcategoryid;
+        this.price=price;
+        this.brand_id=brand;
+        this.specification=specification;
+        this.images=images;
+        this.singleimage=singleimage;
+        this.shortdesc=shortdesc;
+        this.longdesc=longdesc;
+        this.Product_ID=Product_ID;
+        this.variations=variations;
+        this.Attributevalue=Attributevalue;
+        this.brandname=brandname;
+        this.categoryname=categoryname;
+        this.subcategoryname=subcategoryname
+        this.brands = new Brands(brandname,this.brand_id,"","");
+        this.subcategories=new Subcategories(subcategoryname,subcategoryid,productcategory,categoryname);
+        this.categories=new Categories(categoryname,this.category_id,"","");
+        this.dod=dod;
+        this.bs=bs;
+        this.na=na;
+        this.fa=fa;
+        this.modelno=modelno;
+        this.specificationright=specright;
+        this.height=height;
+        this.width=width;
+        this.depth=depth;
+        this.cbm=cbm;
+        this.cbmcalculation=cbmcalculation;
+        this.cl20gp=cl20gp;
+        this.cl40gp=cl40gp;
+        this.cl40hq=cl40hq;
+        this.minqty=minqty;
+        this.keywords=keyword;
+        this.metadesc=metadesc;
+        this.metatitle=metatitle;
+        this.alttag=alttag;
+        this.draft=draft;
+        this.compare=compare;
+        this.three_d=three_d;
+        
+    }
+}

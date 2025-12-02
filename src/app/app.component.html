@@ -1,0 +1,22 @@
+@if (userlogin ) {
+  <main>
+    @if (sharedService.user.id) {
+     <app-header></app-header>
+    }
+    <div class="pt-[85px] pb-4 flex gap-4 px-4 min-h-[calc(100dvh-56px)]">
+      <!-- partial -->
+      <app-sidebar *ngIf="router.url !== '/'"></app-sidebar>
+      <!-- partial -->
+      <div class="flex-1 md:max-h-[calc(100dvh-157px)] md:overflow-y-auto p-1">
+        <router-outlet></router-outlet>
+      </div>
+      <!-- main-panel ends -->
+    </div>
+    <app-footer></app-footer>
+    <alert></alert>
+  </main>
+} @else {
+  <ng-container>
+    <router-outlet></router-outlet>
+  </ng-container>
+}

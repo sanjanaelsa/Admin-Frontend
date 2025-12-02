@@ -1,0 +1,244 @@
+<div class="flex flex-col gap-4 mt-10 text-sm">
+  <div class="flex gap-2 justify-between">
+    <div class="flex flex-col gap-2">
+      <h1 class="text-2xl text-primary font-semibold">Orders ({{ordersList.length}})</h1>
+    </div>
+    <div class="ml-auto flex items-center gap-2">
+      <i class="pi pi-search"></i>
+      <input pInputText pSize="small" type="text" (input)="dashboardTable.filterGlobal($event.target.value, 'contains')"
+        placeholder="Search orders" />
+    </div>
+  </div>
+  <p-table #dashboardTable [value]="ordersList" stripedRows [tableStyle]="{'min-width': '2200px'}" [paginator]="true"
+    [rows]="10" [rowsPerPageOptions]="[10, 20, 50, 10]"
+    [globalFilterFields]="['orderId', 'date', 'status', 'total', 'registeration.firstname', 'registeration.lastname', 'registeration.email', 'registeration.companyname', 'registeration.companyaddress', 'delieveryadress']"
+    sortField="date" [sortOrder]="-1">
+    <ng-template #header>
+      <tr>
+        <th pSortableColumn="id" class="!bg-transparent">Order ID&nbsp;<p-sortIcon field="orderId" /></th>
+        <th pSortableColumn="date" class="!bg-transparent">Date&nbsp;<p-sortIcon field="date" /></th>
+        <th pSortableColumn="status" class="!bg-transparent">Status&nbsp;<p-sortIcon field="status" /></th>
+        <th pSortableColumn="total" class="!bg-transparent">Total&nbsp;<p-sortIcon field="total" /></th>
+        <th pSortableColumn="registeration.firstname" class="!bg-transparent">Customer&nbsp;<p-sortIcon
+            field="registeration.firstname" /></th>
+        <th pSortableColumn="registeration.email" class="!bg-transparent">Email&nbsp;<p-sortIcon
+            field="registeration.email" /></th>
+        <th pSortableColumn="registeration.usertype" class="!bg-transparent">User Type&nbsp;<p-sortIcon
+            field="registeration.usertype" /></th>
+        <th pSortableColumn="registeration.companyname" class="!bg-transparent">Company&nbsp;<p-sortIcon
+            field="registeration.companyname" /></th>
+        <th pSortableColumn="registeration.companyaddress" class="!bg-transparent">Company Address&nbsp;<p-sortIcon
+            field="registeration.companyaddress" /></th>
+        <th pSortableColumn="delieveryadress" class="!bg-transparent">Delivery Address&nbsp;<p-sortIcon
+            field="delieveryadress" /></th>
+        <th class="!bg-transparent">File</th>
+        <th class="!bg-transparent">Actions</th>
+      </tr>
+    </ng-template>
+    <ng-template #body let-order>
+      <tr>
+        <td class="font-mono text-xs">{{order.orderId}}</td>
+        <td>{{order.date | date:'dd MMM, yyyy'}}</td>
+        <td>
+          <span class="px-2 py-1 rounded-full text-xs font-medium" [ngClass]="{
+                    'bg-yellow-100 text-yellow-800': order.status === 'Pending',
+                    'bg-green-100 text-green-800': order.status === 'Completed',
+                    'bg-red-100 text-red-800': order.status === 'Cancelled',
+                    'bg-blue-100 text-blue-800': order.status === 'Processing'
+                  }">
+            {{order.status}}
+          </span>
+        </td>
+        <td class="font-semibold text-green-600">€{{order.total | number:'1.2-2'}}</td>
+        <td>
+          <a [routerLink]="['/' + ((order.registeration.usertype === 'Company User' ? 'registeration'
+            : 'registeration_individual' ) | moduleMapper: true)]" [queryParams]="{id: order.registeration.id}" class="text-primary hover:underline">
+            {{order.registeration.firstname}} {{order.registeration.lastname}}
+          </a>
+        </td>
+        <td>{{order.registeration.email}}</td>
+        <td>
+          <span class="px-2 py-1 rounded text-xs" [ngClass]="{
+                    'bg-blue-100 text-blue-800': order.registeration.usertype === 'Company User',
+                    'bg-gray-100 text-gray-800': order.registeration.usertype === 'Individual User'
+                  }">
+            {{order.registeration.usertype}}
+          </span>
+        </td>
+        <td>{{order.registeration.companyname || 'N/A'}}</td>
+        <td>{{order.registeration.companyaddress || 'N/A'}}</td>
+        <td>{{order.delieveryadress == "N/A" ? 'Not Specified' : order.delieveryadress}}</td>
+        <td>
+          @if (order.file) {
+          <button type="button" (click)="getOrderFile(order.file)" class="text-primary hover:underline bg-transparent border-none cursor-pointer">
+            <i class="pi pi-file-pdf mr-1"></i>View PDF
+          </button>
+          } @else {
+          <span class="text-gray-400">No file</span>
+          }
+        </td>
+        <td>
+          <div class="flex gap-2 flex-wrap">
+            @if (this.authGuard.hasAccess('Orders', 'View')) {
+            <button type="button" class="btn-primary" (click)="viewOrder(order.id)">View</button>
+            }
+            @if (this.authGuard.hasAccess('Orders', 'Update')) {
+            <button type="button" class="btn-primary" (click)="updateOrderStatus(order.id)">Update Status</button>
+            }
+          </div>
+        </td>
+      </tr>
+    </ng-template>
+  </p-table>
+</div>
+
+<p-dialog header="Update Order Status" [(visible)]="showUpdateStatusModal" [modal]="true" [closable]="true">
+  <div class="flex flex-col gap-4">
+    <label class="font-medium">Select Status</label>
+    <select [(ngModel)]="selectedStatus" class="p-inputtext p-component">
+      <option value="Pending">Pending</option>
+      <option value="Confirmed">Confirmed</option>
+    </select>
+
+    <button pButton label="Update" class="btn-primary" (click)="confirmStatusUpdate()"></button>
+  </div>
+</p-dialog>
+
+
+<!-- Order Details Modal -->
+<p-dialog header="Order Details" [(visible)]="showOrderDetails" [modal]="true" [closable]="true" [draggable]="false"
+  [resizable]="false" styleClass="justify-between" [style]="{ width: '1200px', height: '700px' }"
+  (onHide)="closeOrderDetailsModal()">
+
+  @if (selectedOrder) {
+  <div class="space-y-6">
+    <!-- Order Information Section -->
+    <div class="space-y-4">
+      <h3 class="text-lg font-semibold text-primary">Order Information</h3>
+      <div class="grid grid-cols-2 gap-4">
+        <div class="space-y-2">
+          <label class="block text-sm font-medium text-gray-700 uppercase">ORDER ID:</label>
+          <span class="text-blue-600 font-mono text-sm">{{ selectedOrder.id }}</span>
+        </div>
+        <div class="space-y-2">
+          <label class="block text-sm font-medium text-gray-700 uppercase">DATE:</label>
+          <span class="text-gray-900">{{ selectedOrder.date | date:'dd-MM-yyyy' }}</span>
+        </div>
+        <div class="space-y-2">
+          <label class="block text-sm font-medium text-gray-700 uppercase">STATUS:</label>
+          <span class="px-2 py-1 rounded-full text-xs font-medium" [ngClass]="{
+                    'bg-yellow-100 text-yellow-800': selectedOrder.status === 'Pending',
+                    'bg-green-100 text-green-800': selectedOrder.status === 'Completed',
+                    'bg-red-100 text-red-800': selectedOrder.status === 'Cancelled',
+                    'bg-blue-100 text-blue-800': selectedOrder.status === 'Processing'
+                  }">
+            {{ selectedOrder.status }}
+          </span>
+        </div>
+        <div class="space-y-2">
+          <label class="block text-sm font-medium text-gray-700 uppercase">TOTAL AMOUNT:</label>
+          <span class="text-green-600 font-semibold">€{{ selectedOrder.total | number:'1.2-2' }}</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Order Items Section -->
+    <div class="space-y-4 !mt-8">
+      <h3 class="text-lg font-semibold text-primary">Order Items</h3>
+      @if (selectedOrderItems.length > 0) {
+      <div class="overflow-x-auto">
+        <table class="w-full border-collapse">
+          <thead>
+            <tr class="border-b border-gray-200">
+              <th class="text-left py-3 px-4 font-semibold text-gray-700 uppercase text-xs">ARTICLE NUMBER</th>
+              <th class="text-left py-3 px-4 font-semibold text-gray-700 uppercase text-xs">PRODUCT NAME</th>
+              <th class="text-right py-3 px-4 font-semibold text-gray-700 uppercase text-xs">QUANTITY</th>
+              <th class="text-right py-3 px-4 font-semibold text-gray-700 uppercase text-xs">WEIGHT (KG)</th>
+              <th class="text-right py-3 px-4 font-semibold text-gray-700 uppercase text-xs">PRICE PER KG</th>
+              <th class="text-right py-3 px-4 font-semibold text-gray-700 uppercase text-xs">SINGLE PRICE</th>
+              <th class="text-right py-3 px-4 font-semibold text-gray-700 uppercase text-xs">TOTAL PRICE</th>
+            </tr>
+          </thead>
+          <tbody>
+            @for (item of selectedOrderItems; track item.id) {
+            <tr class="border-b border-gray-100">
+              <td class="py-3 px-4">
+                <span class="text-blue-600 font-mono text-sm">{{ item.articlenumber }}</span>
+              </td>
+              <td class="py-3 px-4 text-gray-900 text-sm">{{ item.name }}</td>
+              <td class="py-3 px-4 text-right text-gray-900">{{ item.qty }}</td>
+              <td class="py-3 px-4 text-right text-gray-900">{{ item.weight }}</td>
+              <td class="py-3 px-4 text-right text-green-600">€{{ item.pricekg }}</td>
+              <td class="py-3 px-4 text-right text-green-600">€{{ item.singleprice }}</td>
+              <td class="py-3 px-4 text-right text-green-600 font-semibold">€{{ item.totalprice }}</td>
+            </tr>
+            }
+          </tbody>
+        </table>
+      </div>
+      } @else {
+      <div class="text-center py-8 text-gray-500">
+        <i class="pi pi-inbox text-4xl mb-2"></i>
+        <p>No order items found</p>
+      </div>
+      }
+    </div>
+  </div>
+  }
+
+  <ng-template #footer>
+    <div class="pt-[1.5rem] flex justify-end space-x-3">
+      <p-button label="Close" icon="pi pi-times" (onClick)="closeOrderDetailsModal()" [text]="true"
+        severity="secondary">
+      </p-button>
+    </div>
+  </ng-template>
+</p-dialog>
+
+<!-- PDF Viewer Modal -->
+<p-dialog [header]="'PDF Viewer - ' + pdfFileName" [(visible)]="showPdfModal" [modal]="true" [closable]="true" 
+  [draggable]="false" [resizable]="true" [style]="{ width: '90vw', height: '90vh' }" 
+  (onHide)="closePdfModal()" styleClass="pdf-viewer-dialog">
+
+  @if (safePdfUrl) {
+  <div class="h-full flex flex-col">
+    <!-- PDF Viewer -->
+    <div class="flex-1 border border-gray-200 rounded overflow-hidden bg-white">
+      <!-- Primary PDF Viewer - iframe -->
+      <iframe [src]="safePdfUrl" 
+              class="w-full h-full pdf-iframe" 
+              frameborder="0"
+              allowfullscreen
+              title="PDF Preview"
+              (error)="onPdfLoadError()">
+      </iframe>
+      
+      <!-- Fallback PDF Viewer - object tag -->
+      <object [data]="safePdfUrl" 
+              type="application/pdf" 
+              class="w-full h-full pdf-object"
+              style="display: none;">
+        <!-- Final fallback -->
+        <div class="flex flex-col items-center justify-center h-full text-gray-500 p-8">
+          <i class="pi pi-file-pdf text-6xl mb-4 text-red-500"></i>
+          <p class="text-lg mb-2">PDF Preview Not Available</p>
+          <p class="text-sm mb-4 text-center">Your browser doesn't support PDF preview.<br>Please download the PDF to view it.</p>
+          <div class="flex gap-3">
+            <p-button label="Download PDF" icon="pi pi-download" (onClick)="downloadPdf()" 
+              severity="primary" size="small">
+            </p-button>
+            <p-button label="Open in New Tab" icon="pi pi-external-link" (onClick)="openPdfInNewTab()" 
+              severity="secondary" size="small">
+            </p-button>
+          </div>
+        </div>
+      </object>
+    </div>
+  </div>
+  } @else {
+  <div class="text-center py-8 text-gray-500">
+    <i class="pi pi-spinner pi-spin text-4xl mb-2"></i>
+    <p>Loading PDF...</p>
+  </div>
+  }
+</p-dialog>

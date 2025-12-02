@@ -1,0 +1,176 @@
+<div class="flex flex-col gap-4 mt-10 text-sm">
+  <div class="flex gap-2 justify-between">
+    <h1 class="text-2xl text-primary font-semibold">Add Admin Users</h1>
+  </div>
+  
+  <div class="bg-white rounded-lg border border-gray-200 p-6">
+    <form class="space-y-6">
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <!-- Email Field -->
+        <div class="space-y-2">
+          <label class="block text-sm font-medium text-gray-700">Email</label>
+          <input 
+            pInputText 
+            type="email" 
+            [(ngModel)]="name" 
+            name="name" 
+            placeholder="Enter email address"
+            class="w-full">
+        </div>
+
+        <!-- Role Field -->
+        <div class="space-y-2">
+          <label class="block text-sm font-medium text-gray-700">Role</label>
+          <p-select 
+            [(ngModel)]="roleId" 
+            name="roleId"
+            placeholder="Select Role"
+            [options]="roles"
+            optionLabel="name"
+            optionValue="id"
+            appendTo="body"
+            class="w-full">
+          </p-select>
+        </div>
+
+        <!-- Password Field -->
+        <div class="space-y-2">
+          <label class="block text-sm font-medium text-gray-700">Password</label>
+          <input 
+            pInputText 
+            type="password" 
+            [(ngModel)]="password" 
+            name="password" 
+            placeholder="Enter password"
+            class="w-full">
+        </div>
+      </div>
+
+      <!-- Submit Button -->
+      <div class="flex justify-end">
+        <p-button 
+          label="Submit" 
+          icon="pi pi-check" 
+          (onClick)="saveusers()" 
+          severity="success">
+        </p-button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<div class="flex flex-col gap-4 mt-10 text-sm">
+  <div class="flex gap-2 justify-between">
+    <h1 class="text-2xl text-primary font-semibold">Admin Users ({{usersList.length}})</h1>
+    <div class="ml-auto flex items-center gap-2">
+      <i class="pi pi-search"></i>
+      <input pInputText pSize="small" type="text" (input)="adminUsersTable.filterGlobal($event.target.value, 'contains')" placeholder="Search users" />
+    </div>
+  </div>
+  <p-table #adminUsersTable [value]="usersList" stripedRows [tableStyle]="{'min-width': '50rem'}" [paginator]="true"
+    [rows]="10" [rowsPerPageOptions]="[10, 20, 50, 100]"
+    [globalFilterFields]="['id', 'name', 'rolesId']">
+    <ng-template #header>
+      <tr>
+        <th pSortableColumn="id" class="!bg-transparent">ID&nbsp;<p-sortIcon field="id" /></th>
+        <th pSortableColumn="name" class="!bg-transparent">Email&nbsp;<p-sortIcon field="name" /></th>
+        <th pSortableColumn="rolesId" class="!bg-transparent">Role&nbsp;<p-sortIcon field="rolesId" /></th>
+        <th class="!bg-transparent">Actions</th>
+      </tr>
+    </ng-template>
+    <ng-template #body let-dataItem>
+      <tr>
+        <td>{{dataItem.id}}</td>
+        <td>{{dataItem.name}}</td>
+        <td>{{getRoleName(dataItem.rolesId)}}</td>
+        <td>
+          <div class="flex gap-2 flex-wrap">
+            @if (dataItem.rolesId != 1) {
+              <button type="button" class="btn btn-primary btn-sm" (click)="Editusers(dataItem.id)">Edit</button>
+            }
+            @if (dataItem.rolesId != 1) {
+              <button type="button" (click)="Deleteusers(dataItem.id)" class="btn btn-danger btn-sm">Delete</button>
+            }
+          </div>
+        </td>
+      </tr>
+    </ng-template>
+  </p-table>
+</div>
+
+<input type="hidden" value="" name="usersID" [(ngModel)]="usersID" >
+
+<!-- Edit User Modal -->
+<p-dialog 
+  header="Edit Admin User" 
+  [(visible)]="showEditModal" 
+  [modal]="true" 
+  [closable]="true"
+  [draggable]="false"
+  [resizable]="false"
+  [style]="{ maxWidth: '500px', minWidth: '250px' }"
+  (onHide)="closeEditModal()">
+  
+  <div class="space-y-6">
+    <form class="space-y-4">
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <!-- Email Field -->
+        <div class="space-y-2">
+          <label class="block text-sm font-medium text-gray-700">Email</label>
+          <input 
+            pInputText 
+            type="email" 
+            [(ngModel)]="selectedUser.email" 
+            name="email" 
+            placeholder="Enter email address"
+            class="w-full">
+        </div>
+
+        <!-- Role Field -->
+        <div class="space-y-2">
+          <label class="block text-sm font-medium text-gray-700">Role</label>
+          <p-select 
+            [(ngModel)]="selectedUser.roleId" 
+            name="roleId"
+            placeholder="Select Role"
+            [options]="roles"
+            optionLabel="name"
+            optionValue="id"
+            appendTo="body"
+            class="w-full">
+          </p-select>
+        </div>
+
+        <!-- Password Field -->
+        <div class="space-y-2">
+          <label class="block text-sm font-medium text-gray-700">Password</label>
+          <input 
+            pInputText 
+            type="password" 
+            [(ngModel)]="selectedUser.password" 
+            name="password" 
+            placeholder="Enter password"
+            class="w-full">
+        </div>
+      </div>
+    </form>
+  </div>
+  
+  <ng-template #footer>
+    <div class="flex justify-end space-x-3">
+      <p-button 
+        label="Cancel" 
+        icon="pi pi-times" 
+        (onClick)="closeEditModal()" 
+        [text]="true" 
+        severity="secondary">
+      </p-button>
+      <p-button 
+        label="Save" 
+        icon="pi pi-check" 
+        (onClick)="updateUser()" 
+        severity="success">
+      </p-button>
+    </div>
+  </ng-template>
+</p-dialog>

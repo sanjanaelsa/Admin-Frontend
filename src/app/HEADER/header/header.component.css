@@ -1,0 +1,32 @@
+/* Header Component Styles */
+  .navbar-glass {
+    background: rgba(255, 255, 255, 0.8);
+    backdrop-filter: blur(10px);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    border-bottom: 1px solid #e0e0e0;
+  }
+
+  .navbar-brand h3 {
+    margin: 0;
+    font-size: 1rem;
+    color: #006fb7;
+    font-weight: 600;
+  }
+
+  .brand-logo img,
+  .brand-logo-mini img {
+    height: 30px;
+  }
+
+  .navbar-toggler {
+    border: none;
+    font-size: 1.2rem;
+  }
+
+  .icon-menu {
+    width: 24px;
+    height: 24px;
+    background-image: url('https://cdn-icons-png.flaticon.com/512/1828/1828859.png');
+    background-size: cover;
+    display: inline-block;
+  }

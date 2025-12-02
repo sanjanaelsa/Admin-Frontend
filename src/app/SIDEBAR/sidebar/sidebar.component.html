@@ -1,0 +1,110 @@
+<!-- partial:partials/_sidebar.html -->
+<!-- <div>
+  <nav class="sidebar sidebar-offcanvas" id="sidebar">
+    <ul class="nav">
+      <li class="nav-item">
+        <a class="nav-link" [routerLink]="['/dashboard']">
+          <span class="menu-title">Dashboard</span>
+        </a>
+      </li>
+      <li class="nav-item">
+        <a class="nav-link" data-toggle="collapse" href="#ui-basic" aria-expanded="false" aria-controls="ui-basic">
+
+          <span class="menu-title">Register </span>
+          <i class="menu-arrow"></i>
+        </a>
+        <div class="collapse" id="ui-basic">
+          <ul class="nav flex-column sub-menu">
+            @if (this.authGuard.hasAccess('registeration', 'Create')) {
+            <li class="nav-item">
+              <a class="nav-link" [routerLink]="['/products']">Add Company</a>
+            </li>
+            }
+            @if (this.authGuard.hasAccess('registeration', 'View')) {
+            <li class="nav-item">
+              <a class="nav-link" [routerLink]="['/viewproduct']">View Company</a>
+            </li>
+            }
+          </ul>
+        </div>
+      </li>
+      <li class="nav-item">
+        <a class="nav-link" data-toggle="collapse" categories href="#ui-basic3" aria-expanded="false"
+          aria-controls="ui-basic">
+
+          <span class="menu-title">Settings</span>
+          <i class="menu-arrow"></i>
+        </a>
+        <div class="collapse" id="ui-basic3">
+          <ul class="nav flex-column sub-menu">
+            @if (this.authGuard.hasAccess('registeration', 'View')) {
+            <li class="nav-item">
+              <a class="nav-link" [routerLink]="['/users']">Users</a>
+            </li>
+            }
+            @if (this.authGuard.hasAccess('AdminUsers', 'View')) {
+            <li class="nav-item">
+              <a class="nav-link" [routerLink]="['/admin-users']">Admin Users</a>
+            </li>
+            }
+            @if (this.sharedService.user.roleId === 1) {
+            <li class="nav-item">
+              <a class="nav-link" [routerLink]="['/roles-and-permissions']">Roles and Permissions</a>
+            </li>
+            }
+            <li class="nav-item">
+              <a class="nav-link" [routerLink]="['/metapages']">Meta Page</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" [routerLink]="['/rating']">Ratings</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" [routerLink]="['/mail-logs']">Mail Logs</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" [routerLink]="['/activity-logs']">Activity Logs</a>
+            </li>
+          </ul>
+        </div>
+      </li>
+
+      <li class="nav-item" (click)="clearlog()">
+        <a class="nav-link">
+          <span class="menu-title">Logout</span>
+        </a>
+      </li>
+    </ul>
+  </nav>
+</div> -->
+
+@if (sharedService.user.roleId !== 6) {
+  <div class="md:w-[18dvw] !text-sm md:flex hidden flex-col gap-4 h-full">
+    <div class="flex flex-col text-primary gap-px font-semibold">
+      <h1 class=" text-lg font-semibold">E-Commerce Admin Panel</h1>
+      <h3 class="text-secondary">
+        {{sharedService.user.name}}
+      </h3>
+    </div>
+    <p-panelMenu [model]="items" class="w-full !gap-0"> </p-panelMenu>
+    <button
+      class="text-primary mt-auto cursor-pointer flex p-3 rounded-md hover:bg-primary/10 transition-colors duration-300 items-center gap-2 w-fit"
+      (click)="clearlog()"> <i class="pi pi-sign-out"></i> Logout</button>
+  </div>
+}
+
+@if (sharedService.showMobileNavbar && sharedService.user.roleId !== 6) {
+<p-drawer [(visible)]="sharedService.showMobileNavbar">
+  <div class="!text-sm flex flex-col gap-4 h-full">
+    <div class="flex flex-col text-primary gap-px font-semibold">
+      <h1 class=" text-lg font-semibold">E-Commerce Admin Panel</h1>
+      <h3 class="text-secondary">
+        {{sharedService.user.name}}
+      </h3>
+    </div>
+    <p-panelMenu [model]="items" class="w-full !gap-0"> </p-panelMenu>
+    <button
+      class="text-primary cursor-pointer flex p-3 rounded-md hover:bg-primary/10 transition-colors duration-300 items-center gap-2 w-fit"
+      (click)="clearlog()"> <i class="pi pi-sign-out"></i> Logout\</button>
+  </div>
+</p-drawer>
+}

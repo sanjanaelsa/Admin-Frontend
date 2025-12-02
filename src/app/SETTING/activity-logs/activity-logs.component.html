@@ -1,0 +1,131 @@
+<!--  -->
+
+<div class="flex flex-col gap-4 mt-10 text-sm">
+  <div class="flex gap-2 justify-between">
+    <div class="flex flex-col gap-2">
+      <h1 class="text-2xl text-primary font-semibold">Activity Logs ({{activityLogs.length}})</h1>
+      <p-toggleButton *ngIf="this.sharedService.user.roleId === 1" class="w-fit" size="small" [onLabel]="'All Users'" [offLabel]="'All Users'" [onIcon]="'pi pi-filter-fill'" [offIcon]="'pi pi-filter'" [(ngModel)]="allUsers" (onChange)="filterActivityLogs()"/>
+    </div>
+
+    <div class="ml-auto flex items-center gap-2">
+      <i class="pi pi-search"></i>
+      <input pInputText pSize="small" type="text" (input)="activityLogsTable.filterGlobal($event.target.value, 'contains')" placeholder="Search activity logs..." />
+    </div>
+  </div>
+  <p-table #activityLogsTable [value]="activityLogs" stripedRows [tableStyle]="{'min-width': '50rem'}" [paginator]="true"
+    [rows]="10" [rowsPerPageOptions]="[10, 20, 50, 100]"
+    [globalFilterFields]="['message', 'actionType', 'loggable']">
+    <ng-template #header>
+      <tr>
+        <th pSortableColumn="message" class="!bg-transparent">Message&nbsp;<p-sortIcon field="message" /></th>
+        <th pSortableColumn="loggable" class="!bg-transparent">Resource&nbsp;<p-sortIcon field="loggable" /></th>
+        <th pSortableColumn="actionType" class="!bg-transparent">Action Type&nbsp;<p-sortIcon field="actionType" /></th>
+        <th pSortableColumn="createdAt" class="!bg-transparent">Timestamp&nbsp;<p-sortIcon field="createdAt" /></th>
+      </tr>
+    </ng-template>
+    <ng-template #body let-log>
+      <tr>
+        <td class="max-w-md">
+          <div class="text-sm">
+            @if (log.actionType !== 'Logout' && log.actionType !== 'Login') {
+              <span class="font-medium text-gray-900">{{ log.adminUsers.name }}&nbsp;</span>
+            }
+            <span class="text-gray-700">{{ log.message }}</span>
+          </div>
+        </td>
+        <td>
+          @if (log.actionType !== 'Logout' && log.actionType !== 'Login') {
+            <a
+              [routerLink]="['/' + (log.loggable | moduleMapper: true)]"
+              [queryParams]="{id: log.loggableId}"
+              class="inline-flex items-center p-1 rounded-md hover:bg-gray-100 transition-colors">
+              <i class="pi pi-link"></i>
+            </a>
+          } @else {
+            <span class="text-gray-400">-</span>
+          }
+        </td>
+        <td>
+          @if (log.actionType === 'Create' || log.actionType === 'Send Email') {
+            <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-green-100 text-green-800">
+              {{ log.actionType }}
+            </span>
+          }
+          @if (log.actionType === 'Update') {
+            <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-yellow-100 text-yellow-800">
+              Update
+            </span>
+          }
+          @if (log.actionType === 'Delete') {
+            <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-red-100 text-red-800">
+              Delete
+            </span>
+          }
+          @if (log.actionType === 'Login') {
+            <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-blue-100 text-blue-800">
+              Login
+            </span>
+          }
+          @if (log.actionType === 'Logout') {
+            <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-gray-100 text-gray-800">
+              Logout
+            </span>
+          }
+        </td>
+        <td class="text-sm text-gray-600">{{ log.createdAt | date:'medium' }}</td>
+      </tr>
+    </ng-template>
+  </p-table>
+</div>
+
+<!-- Activity Log Preview Modal -->
+<p-dialog 
+  [header]="'Activity Log Preview - ' + (selectedLog?.message || '')" 
+  [(visible)]="showActivityLogModal" 
+  [modal]="true" 
+  [closable]="true"
+  [draggable]="false"
+  [resizable]="false"
+  [style]="{ width: '800px', height: '600px' }"
+  (onHide)="closeActivityLogModal()">
+  
+  <div class="space-y-4">
+    <div class="space-y-2">
+      <label class="block text-sm font-medium text-gray-700">Activity Log Details</label>
+      <div class="border border-gray-300 rounded-md p-4">
+        <div class="space-y-2">
+          <div class="flex justify-between">
+            <span class="font-medium text-gray-900">Action Type:</span>
+            <span class="text-gray-700">{{ selectedLog?.actionType }}</span>
+          </div>
+          <div class="flex justify-between">
+            <span class="font-medium text-gray-900">Resource:</span>
+            <span class="text-gray-700">{{ selectedLog?.loggable }}</span>
+          </div>
+          <div class="flex justify-between">
+            <span class="font-medium text-gray-900">Timestamp:</span>
+            <span class="text-gray-700">{{ selectedLog?.createdAt | date:'medium' }}</span>
+          </div>
+        </div>
+        <div class="mt-4">
+          <label class="block text-sm font-medium text-gray-700 mb-2">Message:</label>
+          <div class="bg-gray-50 p-3 rounded-md">
+            <p class="text-sm text-gray-800">{{ selectedLog?.message }}</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  
+  <ng-template #footer>
+    <div class="flex justify-end space-x-3">
+      <p-button 
+        label="Close" 
+        icon="pi pi-times" 
+        (onClick)="closeActivityLogModal()" 
+        [text]="true" 
+        severity="secondary">
+      </p-button>
+    </div>
+  </ng-template>
+</p-dialog>

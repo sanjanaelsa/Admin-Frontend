@@ -1,0 +1,115 @@
+<p-confirmDialog></p-confirmDialog>
+
+<div class="flex flex-col gap-4 mt-10 text-sm">
+  <div class="flex gap-2 justify-between">
+    <h1 class="text-2xl text-primary font-semibold">Upload PDF</h1>
+  </div>
+
+  <div class="bg-white rounded-lg border border-gray-200 p-6">
+    <form class="space-y-6" (ngSubmit)="upload()" autocomplete="off">
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <div class="space-y-2">
+          <label class="block text-sm font-medium text-gray-700" for="docTitle">Document Title</label>
+          <input
+            pInputText
+            id="docTitle"
+            name="docTitle"
+            placeholder="e.g. Product Data Sheet"
+            class="w-full"
+            [(ngModel)]="docTitle"
+          />
+        </div>
+
+        <div class="space-y-2">
+          <label class="block text-sm font-medium text-gray-700" for="docFile">Select PDF</label>
+          <input
+            id="docFile"
+            type="file"
+            accept="application/pdf"
+            class="w-full border border-gray-300 rounded-md py-2 px-3 focus:outline-none focus:ring-2 focus:ring-primary focus:border-primary"
+            (change)="onFileSelected($event)"
+          />
+          <ng-container *ngIf="selectedFile as file">
+            <small class="text-gray-500 text-xs">
+              {{ file.name }} ({{ (file.size / 1024) | number:'1.0-0' }} KB)
+            </small>
+          </ng-container>
+        </div>
+      </div>
+
+      <div class="flex justify-end">
+        <p-button
+          type="submit"
+          label="Upload PDF"
+          icon="pi pi-upload"
+          severity="success"
+          [loading]="isSubmitting"
+        ></p-button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<div class="flex flex-col gap-4 mt-10 text-sm">
+  <div class="flex gap-2 justify-between">
+    <h1 class="text-2xl text-primary font-semibold">Documents ({{ documents.length }})</h1>
+    <div class="ml-auto flex items-center gap-2">
+      <i class="pi pi-search"></i>
+      <input
+        pInputText
+        pSize="small"
+        type="text"
+        placeholder="Search documents"
+        (input)="onGlobalFilter($event)"
+      />
+    </div>
+  </div>
+
+  <p-table
+    #docsTable
+    [value]="documents"
+    stripedRows
+    [tableStyle]="{ 'min-width': '50rem' }"
+    [rows]="10"
+    [rowsPerPageOptions]="[10, 20, 50, 100]"
+    [globalFilterFields]="['title', 'fileName']"
+  >
+    <ng-template #header>
+      <tr>
+        <th class="!bg-transparent" pSortableColumn="title">
+          Title <p-sortIcon field="title" />
+        </th>
+        <th class="!bg-transparent" pSortableColumn="uploadedAt">
+          Uploaded <p-sortIcon field="uploadedAt" />
+        </th>
+        <th class="!bg-transparent">Actions</th>
+      </tr>
+    </ng-template>
+    <ng-template #body let-doc>
+      <tr>
+        <td>
+          <div class="font-semibold">{{ doc.title }}</div>
+          <div class="text-xs text-gray-500">{{ doc.fileName }}</div>
+        </td>
+        <td>{{ doc.uploadedAt | date: 'medium' }}</td>
+        <td>
+          <div class="flex gap-2 flex-wrap">
+            <button type="button" class="btn btn-primary btn-sm" (click)="downloadDocument(doc)">
+              Download
+            </button>
+            <button type="button" class="btn btn-danger btn-sm" (click)="delete(doc.id)">
+              Delete
+            </button>
+          </div>
+        </td>
+      </tr> 
+    </ng-template>
+    <ng-template #emptymessage>
+      <tr>
+        <td colspan="3" class="text-center py-6 text-gray-500">
+          No documents uploaded yet.
+        </td>
+      </tr>
+    </ng-template>
+  </p-table>
+</div>

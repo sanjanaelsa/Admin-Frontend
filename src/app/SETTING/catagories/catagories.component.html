@@ -1,0 +1,82 @@
+<div class="row">
+  <div class="col-12 grid-margin">
+    <div class="card">
+      <div class="card-body">
+        <h4 class="card-title">Add Categories</h4>
+        <form class="form-sample"  [formGroup]="userForm">
+
+
+          <div class="row">
+            <div class="col-md-6">
+              <div class="form-group row">
+                <label class="col-sm-3 col-form-label">Category Name</label>
+                <div class="col-sm-9">
+                  <input type="text" [(ngModel)]="category" name="category" class="form-control" formControlName="name" >
+                  <!-- <control-messages [control]="userForm.controls.name"></control-messages> -->
+                </div>
+              </div>
+            </div>
+            <div class="col-md-6">
+              <div class="form-group row">
+                <label class="col-sm-3 col-form-label">Order</label>
+                <div class="col-sm-9">
+                  <input type="text" [(ngModel)]="slug" name="slug" class="form-control" formControlName="slug" >
+
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <button type="submit"  [disabled]="!userForm.valid" class="btn btn-primary mr-2" (click)="saveCategories()">Submit</button>
+
+        </form>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<div class="row">
+  <div class="col-md-12 grid-margin stretch-card">
+    <div class="card">
+      <div class="card-body">
+        <p class="card-title">Categories</p>
+        <div class="row">
+          <div class="col-12">
+            <div class="table-responsive">
+              <table id="example" class="display expandable-table" style="width:100%">
+                <thead>
+                  <tr>
+                    <th>ID</th>
+                    <th>Category Name</th>
+                    <th>Order</th>
+                    <th>Actions</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  @for (dataItem of categoryList  ; track dataItem) {
+                    <tr class="tr-shadow">
+                      <td>{{dataItem.categories_ID}}</td>
+                      <td>{{dataItem.name}}</td>
+                      <td>{{dataItem.slug}}</td>
+                      <td>
+                        <div class="template-demo">
+                          <button type="button" (click)="EditCategories(dataItem.categories_ID)" class="btn btn-primary ">Edit</button>
+                          <button type="button" (click)="DeleteCategories(dataItem.categories_ID)" class="btn btn-danger">Delete</button>
+                        </div>
+                      </td>
+                    </tr>
+                  }
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+
+  </div>
+</div>
+
+<input type="hidden" value="" name="categoryID" [(ngModel)]="categoryID" >

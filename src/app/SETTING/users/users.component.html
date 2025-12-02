@@ -1,0 +1,276 @@
+<div class="flex flex-col gap-4 mt-10 text-sm">
+  <div class="flex gap-2 justify-between">
+    <div class="flex items-center flex-col gap-2">
+      <h1 class="text-2xl text-primary font-semibold">Individual Users ({{usersList.length}})</h1>
+      <p-toggleButton size="small" [onLabel]="'Created/Updated by Me'" [offLabel]="'Created/Updated by Me'" [onIcon]="'pi pi-filter-fill'" [offIcon]="'pi pi-filter'" [(ngModel)]="createdUpdatedByMe" (onChange)="refreshusersList()"/>
+    </div>
+    <div class="ml-auto flex items-center gap-2">
+      <i class="pi pi-search"></i>
+      <input pInputText pSize="small" type="text" (input)="individualUsersTable.filterGlobal($event.target.value, 'contains')" placeholder="Search users" />
+    </div>
+  </div>
+  <p-table #individualUsersTable [value]="usersList" stripedRows [tableStyle]="{'min-width': '1600px'}" [paginator]="true"
+    [rows]="10" [rowsPerPageOptions]="[10, 20, 50, 100]"
+    [globalFilterFields]="['id', 'firstname', 'lastname', 'contact', 'email', 'createdByUser.name', 'updatedByUser.name']">
+    <ng-template #header>
+      <tr>
+        <th pSortableColumn="firstname" class="!bg-transparent">First Name&nbsp;<p-sortIcon field="firstname" /></th>
+        <th pSortableColumn="lastname" class="!bg-transparent">Last Name&nbsp;<p-sortIcon field="lastname" /></th>
+        <th pSortableColumn="contact" class="!bg-transparent">Phone&nbsp;<p-sortIcon field="contact" /></th>
+        <th pSortableColumn="email" class="!bg-transparent">Email&nbsp;<p-sortIcon field="email" /></th>
+        <th pSortableColumn="createdOn" class="!bg-transparent">Created On&nbsp;<p-sortIcon field="createdOn" /></th>
+        <th pSortableColumn="lastUpdatedOn" class="!bg-transparent">Last Modified&nbsp;<p-sortIcon field="lastUpdatedOn" /></th>
+        <th pSortableColumn="createdBy" class="!bg-transparent">Created By&nbsp;<p-sortIcon field="createdBy" /></th>
+        <th pSortableColumn="updatedBy" class="!bg-transparent">Last Modified By&nbsp;<p-sortIcon field="updatedBy" /></th>
+        @if (this.authGuard.hasAccess('registeration', 'Update')) {
+          <th class="!bg-transparent">Publish</th>
+        }
+        @if (this.authGuard.hasAccess('registeration', 'Update')) {
+          <th class="!bg-transparent">Disable</th>
+        }
+        <th class="!bg-transparent">Actions</th>
+      </tr>
+    </ng-template>
+    <ng-template #body let-dataItem>
+      <tr>
+        <td>{{dataItem.firstname}}</td>
+        <td>{{dataItem.lastname}}</td>
+        <td>{{dataItem.contact}}</td>
+        <td>{{dataItem.email}}</td>
+        <td>{{dataItem.createdOn | date:'short'}}</td>
+        <td>{{dataItem.lastUpdatedOn | date:'short'}}</td>
+        <td>{{dataItem.createdBy ? dataItem.createdByUser.name : ''}}</td>
+        <td>{{dataItem.updatedBy ? dataItem.updatedByUser.name : ''}}</td>
+        @if (this.authGuard.hasAccess('registeration', 'Update')) {
+          <td>
+            @if (dataItem.ispublished != true) {
+              <button type="button" (click)="PublishUsers('yes',dataItem.id)" class="btn-danger ">Yes</button>
+            }
+            @if (dataItem.ispublished == true) {
+              <button type="button" (click)="PublishUsers('no',dataItem.id)" class="btn-danger ">No</button>
+            }
+          </td>
+        }
+        @if (this.authGuard.hasAccess('registeration', 'Update')) {
+          <td>
+            @if (dataItem.isdisabled != true) {
+              <button type="button" (click)="BlockUsers('yes',dataItem.id)" class="btn-danger ">Block</button>
+            }
+            @if (dataItem.isdisabled == true) {
+              <button type="button" (click)="BlockUsers('no',dataItem.id)" class="btn-danger ">Unblock</button>
+            }
+          </td>
+        }
+        <td>
+          <div style="display: flex;gap: 10px" class="d-flex gap-2 flex-wrap">
+            @if (this.authGuard.hasAccess('registeration', 'Update')) {
+              <button type="button" class="btn-primary " (click)="openEditModal(dataItem)">Edit</button>
+            }
+            @if (this.authGuard.hasAccess('registeration', 'Delete')) {
+              <button type="button" (click)="Deleteusers(dataItem.id)" class="btn-danger ">Delete</button>
+            }
+            @if (this.authGuard.hasAccess('registeration', 'Email')) {
+              <button type="button" class="btn-primary " (click)="openEmailModal(dataItem)">Email</button>
+            }
+          </div>
+        </td>
+      </tr>
+    </ng-template>
+  </p-table>
+</div>
+
+<input type="hidden" value="" name="usersID" [(ngModel)]="usersID" >
+
+<!-- Edit User Modal -->
+<p-dialog 
+  header="Edit User" 
+  [(visible)]="showEditModal" 
+  [modal]="true" 
+  [closable]="true"
+  [draggable]="false"
+  [resizable]="false"
+  [style]="{ width: '500px' }"
+  (onHide)="closeEditModal()">
+  
+  <div class="space-y-6">
+    <form class="space-y-4">
+      <div class="space-y-2">
+        <label class="block text-sm font-medium text-gray-700">First Name</label>
+        <input 
+          pInputText 
+          type="text" 
+          [(ngModel)]="selectedUser.firstname" 
+          name="firstname"
+          class="w-full"
+          placeholder="Enter first name">
+      </div>
+      
+      <div class="space-y-2">
+        <label class="block text-sm font-medium text-gray-700">Last Name</label>
+        <input 
+          pInputText 
+          type="text" 
+          [(ngModel)]="selectedUser.lastname" 
+          name="lastname"
+          class="w-full"
+          placeholder="Enter last name">
+      </div>
+      
+      <div class="space-y-2">
+        <label class="block text-sm font-medium text-gray-700">Phone</label>
+        <input 
+          pInputText 
+          type="text" 
+          [(ngModel)]="selectedUser.contact" 
+          name="contact"
+          class="w-full"
+          placeholder="Enter phone number">
+      </div>
+      
+      <div class="space-y-2">
+        <label class="block text-sm font-medium text-gray-700">Email</label>
+        <input 
+          pInputText 
+          type="email" 
+          [(ngModel)]="selectedUser.email" 
+          name="email"
+          class="w-full"
+          placeholder="Enter email address">
+      </div>
+    </form>
+  </div>
+  
+  <ng-template #footer>
+    <div class="flex justify-end space-x-3">
+      <p-button 
+        label="Cancel" 
+        icon="pi pi-times" 
+        (onClick)="closeEditModal()" 
+        [text]="true" 
+        severity="secondary">
+      </p-button>
+      <p-button 
+        label="Save" 
+        icon="pi pi-check" 
+        (onClick)="updateUser()" 
+        severity="success">
+      </p-button>
+    </div>
+  </ng-template>
+</p-dialog>
+
+<!-- Send Email Modal -->
+<p-dialog 
+  header="Send Email" 
+  [(visible)]="emailModalOpen" 
+  [modal]="true" 
+  [closable]="true"
+  [draggable]="false"
+  [resizable]="false"
+  [maximizable]="true"
+  [style]="{ width: '800px', height: '600px' }"
+  (onHide)="closeEmailModal()"
+  (onMaximize)="onEmailMaximize($event)"
+  (onUnmaximize)="onEmailMaximize($event)">
+  
+  <div class="space-y-6">
+    <!-- Email Recipients -->
+    <div class="space-y-2">
+      <label class="block text-sm font-medium text-gray-700">To</label>
+      <div class="min-h-[40px] border border-gray-300 rounded-md p-2 flex flex-wrap items-center gap-2 cursor-text" 
+           (click)="emailInput?.focus()">
+        @for (email of emailList; track email; let i = $index) {
+          <span class="inline-flex items-center gap-1 px-2 py-1 bg-blue-100 text-blue-800 text-sm rounded-full">
+            {{ email }}
+            <button 
+              type="button" 
+              class="text-blue-600 hover:text-blue-800 ml-1" 
+              (click)="removeEmail(i)">
+              ×
+            </button>
+          </span>
+        }
+        <input
+          #emailInput
+          type="text"
+          [(ngModel)]="emailToInput"
+          (keydown.enter)="addEmail()"
+          (keydown)="handleEmailInput($event)"
+          placeholder="Type and press enter or ;"
+          class="flex-1 border-none outline-none bg-transparent"
+        />
+      </div>
+    </div>
+
+    <!-- Email Subject -->
+    <div class="space-y-2">
+      <label class="block text-sm font-medium text-gray-700">Subject</label>
+      <input 
+        pInputText 
+        type="text" 
+        [(ngModel)]="emailSubject" 
+        placeholder="Enter subject"
+        class="w-full">
+    </div>
+
+    <!-- Email Template Buttons -->
+    <div class="space-y-3">
+      <label class="block text-sm font-medium text-gray-700">Email Templates</label>
+      <div class="flex flex-wrap gap-2">
+        @for (emailType of emailTypes; track emailType) {
+          <button 
+            (click)="loadEmailTemplate(emailType)" 
+            class="justify-start btn-primary">
+            {{ emailType | titlecase }}
+          </button>
+        }
+      </div>
+    </div>
+
+    <!-- Email Preview Editor -->
+    <div class="space-y-2">
+      <div class="flex items-center justify-between">
+        <label class="block text-sm font-medium text-gray-700">Preview & Edit</label>
+        <button type="button" class="text-sm text-primary hover:underline" (click)="openPreviewDialog()">Open Fullscreen</button>
+      </div>
+      <div class="border border-gray-300 rounded-md">
+        <ckeditor [(ngModel)]="editorContent" [config]="editorConfig"></ckeditor>
+      </div>
+    </div>
+  </div>
+  
+  <ng-template #footer>
+    <div class="flex justify-end space-x-3">
+      <p-button 
+        label="Cancel" 
+        icon="pi pi-times" 
+        (click)="closeEmailModal()" 
+        [text]="true" 
+        severity="secondary">
+      </p-button>
+      <p-button 
+        label="Send Email" 
+        icon="pi pi-send" 
+        (click)="sendEmail()" 
+        severity="success">
+      </p-button>
+    </div>
+  </ng-template>
+</p-dialog>
+
+<p-dialog
+  header="Email Preview"
+  [(visible)]="emailPreviewDialogVisible"
+  [modal]="true"
+  [closable]="true"
+  [maximizable]="true"
+  [draggable]="false"
+  [resizable]="false"
+  [style]="{ width: '90vw', height: '80vh' }"
+  (onHide)="closePreviewDialog()"
+  (onMaximize)="onPreviewMaximize($event)"
+  (onUnmaximize)="onPreviewMaximize($event)">
+  <div class="border border-gray-300 rounded-md h-full">
+    <ckeditor [(ngModel)]="editorContent" [config]="previewEditorConfig"></ckeditor>
+  </div>
+</p-dialog>

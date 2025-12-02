@@ -1,0 +1,94 @@
+/* PDF Viewer Modal Styles */
+:host ::ng-deep .pdf-viewer-dialog .p-dialog {
+  max-width: 95vw;
+  max-height: 95vh;
+}
+
+:host ::ng-deep .pdf-viewer-dialog .p-dialog-content {
+  padding: 0;
+  height: calc(90vh - 120px);
+  overflow: hidden;
+}
+
+:host ::ng-deep .pdf-viewer-dialog .p-dialog-header {
+  padding: 1rem;
+  border-bottom: 1px solid #e5e7eb;
+}
+
+/* PDF iframe styling */
+:host ::ng-deep .pdf-viewer-dialog .pdf-iframe {
+  border: none;
+  width: 100%;
+  height: 100%;
+  background: white;
+}
+
+/* PDF object styling */
+:host ::ng-deep .pdf-viewer-dialog .pdf-object {
+  border: none;
+  width: 100%;
+  height: 100%;
+  background: white;
+}
+
+/* Ensure PDF controls are properly styled */
+.pdf-controls {
+  background-color: #f9fafb;
+  border: 1px solid #e5e7eb;
+  border-radius: 0.375rem;
+  padding: 0.75rem;
+  margin-bottom: 1rem;
+}
+
+/* Loading state styling */
+.pdf-loading {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 200px;
+  color: #6b7280;
+}
+
+.pdf-loading i {
+  font-size: 2rem;
+  margin-bottom: 0.5rem;
+}
+
+/* PDF viewer container */
+.pdf-viewer-container {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  background: #f8f9fa;
+}
+
+/* Fallback message styling */
+.pdf-fallback {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  padding: 2rem;
+  text-align: center;
+  background: white;
+}
+
+.pdf-fallback i {
+  font-size: 4rem;
+  margin-bottom: 1rem;
+  color: #dc2626;
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+  :host ::ng-deep .pdf-viewer-dialog .p-dialog {
+    max-width: 98vw;
+    max-height: 98vh;
+  }
+  
+  :host ::ng-deep .pdf-viewer-dialog .p-dialog-content {
+    height: calc(98vh - 100px);
+  }
+}
